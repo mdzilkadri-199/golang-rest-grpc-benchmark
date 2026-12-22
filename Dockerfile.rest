@@ -1,0 +1,12 @@
+FROM golang:1.22-alpine AS builder
+WORKDIR /app
+COPY rest-server/go.mod ./
+RUN go mod download
+COPY rest-server/ ./
+RUN CGO_ENABLED=0 GOOS=linux go build -o /rest-server .
+
+FROM alpine:3.20
+WORKDIR /app
+COPY --from=builder /rest-server /rest-server
+EXPOSE 8080
+ENTRYPOINT ["/rest-server"]

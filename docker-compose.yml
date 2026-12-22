@@ -1,0 +1,56 @@
+services:
+  rest-profile-a:
+    build:
+      context: .
+      dockerfile: Dockerfile.rest
+    container_name: bench-rest-a
+    ports:
+      - "8080:8080"
+    cpus: 1.0
+    mem_limit: 512m
+    environment:
+      - PORT=8080
+      - GOMEMLIMIT=460MiB
+
+  grpc-profile-a:
+    build:
+      context: .
+      dockerfile: Dockerfile.grpc
+    container_name: bench-grpc-a
+    ports:
+      - "50051:50051"
+      - "8081:8081"
+    cpus: 1.0
+    mem_limit: 512m
+    environment:
+      - PORT=50051
+      - METRICS_PORT=8081
+      - GOMEMLIMIT=460MiB
+
+  rest-profile-b:
+    build:
+      context: .
+      dockerfile: Dockerfile.rest
+    container_name: bench-rest-b
+    ports:
+      - "8082:8080"
+    cpus: 0.5
+    mem_limit: 256m
+    environment:
+      - PORT=8080
+      - GOMEMLIMIT=220MiB
+
+  grpc-profile-b:
+    build:
+      context: .
+      dockerfile: Dockerfile.grpc
+    container_name: bench-grpc-b
+    ports:
+      - "50052:50051"
+      - "8083:8081"
+    cpus: 0.5
+    mem_limit: 256m
+    environment:
+      - PORT=50051
+      - METRICS_PORT=8081
+      - GOMEMLIMIT=220MiB

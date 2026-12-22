@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package benchmark.v1;
+
+option go_package = "github.com/example/rest-grpc-bench/grpc-server/pb;pb";
+
+message Empty {}
+
+message SmallItem {
+  string id = 1;
+  string name = 2;
+  string category = 3;
+  double price = 4;
+  int32 stock = 5;
+  bool active = 6;
+  string updated_at = 7;
+  string description = 8;
+}
+
+message MediumResponse {
+  int32 total = 1;
+  repeated SmallItem items = 2;
+}
+
+message Spec {
+  string key = 1;
+  string value = 2;
+}
+
+message Review {
+  string user = 1;
+  int32 rating = 2;
+  string comment = 3;
+  string created_at = 4;
+}
+
+message LargeItem {
+  SmallItem base = 1;
+  repeated Spec specs = 2;
+  repeated Review reviews = 3;
+  repeated string tags = 4;
+}
+
+message LargeResponse {
+  int32 total = 1;
+  repeated LargeItem items = 2;
+}
+
+service BenchmarkService {
+  rpc GetSmall (Empty) returns (SmallItem);
+  rpc GetMedium (Empty) returns (MediumResponse);
+  rpc GetLarge (Empty) returns (LargeResponse);
+}
